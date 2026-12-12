@@ -1,0 +1,10 @@
+openpyxl>=3.1.0
+PyYAML>=6.0
+python-dateutil>=2.8.2
+requests>=2.31.0
+python-dotenv>=1.0.0
+cryptography>=42.0.0
+pytest>=8.0.0
+
+# Optional: only needed if you use the Plaid adapter
+# plaid-python>=13.0.0

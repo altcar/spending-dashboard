@@ -1,0 +1,97 @@
+# Copy to config.yaml and edit. Paths are resolved relative to THIS file.
+database: data/transactions.db
+output_dir: output
+excel_filename: spending_report.xlsx
+reporting_currency: HKD
+
+categorization:
+  # Custom rules are checked before the built-in ones. Regex, case-insensitive.
+  merchant_rules:
+    - ["kfc|mcdonald", "Dining"]
+    - ["shell|caltex", "Transport"]
+
+accounts:
+  # Put your own exported CSVs in data/ (no sample data is bundled).
+  - name: Hang Seng HK
+    adapter: csv
+    currency: HKD
+    settings:
+      path: data/hangseng.csv
+      preset: hangseng
+
+  # Put your own exports here (or switch these accounts to an Open Banking adapter).
+  - name: Revolut
+    adapter: csv
+    currency: GBP
+    settings:
+      path: data/revolut.csv
+      date_column: Date
+      description_column: Description
+      amount_column: Amount
+      spend_is_negative: true
+      dayfirst: true
+
+  - name: HSBC UK
+    adapter: csv
+    currency: GBP
+    settings:
+      path: data/hsbc_uk.csv
+      date_column: Date
+      description_column: Description
+      amount_column: Amount
+      spend_is_negative: true
+      dayfirst: true
+
+  # FREE Open Banking (UK/EEA): Enable Banking restricted mode for your own accounts.
+  # Run `python -m spending_tracker.cli auth --provider enablebanking --aspsp "HSBC UK" --country GB --label "HSBC UK"` once first.
+  # - name: HSBC UK
+  #   adapter: enablebanking
+  #   currency: GBP
+  #   settings:
+  #     session: HSBC UK              # label used during auth
+  #     lookback_days: 730
+
+  # - name: Revolut
+  #   adapter: enablebanking
+  #   currency: GBP
+  #   settings:
+  #     session: Revolut
+  #     lookback_days: 730
+
+  # Hang Seng HK Open Banking (free official API; for your own account).
+  # Requires registering as a TSP at develop.hangseng.com (HK Post certs +
+  # public JWKS in production). Sandbox works with free test certificates.
+  # - name: Hang Seng HK
+  #   adapter: hangseng
+  #   currency: HKD
+  #   settings:
+  #     session: Hang Seng HK
+  #     environment: sandbox        # or production
+  #     lookback_days: 730
+
+  # Other Open Banking options (paid / limited free):
+  # - name: HSBC UK
+  #   adapter: truelayer
+  #   currency: GBP
+  #   settings:
+  #     account_id_env: HSBC_TL_ACCOUNT_ID
+
+  # - name: Revolut
+  #   adapter: plaid
+  #   currency: GBP
+  #   settings:
+  #     lookback_days: 730
+
+ai:
+  # Free: local `opencode run` with Iceman (provider: opencode)
+  enabled: true
+  provider: opencode
+  model: opencode-go/iceman-contributor-free
+  cli_path: opencode
+
+  # Or use any OpenAI-compatible endpoint instead:
+  # provider: openai
+  # enabled: true
+  # base_url: https://api.openai.com/v1
+  # model: gpt-4o-mini
+  # api_key_env: OPENAI_API_KEY
